@@ -4,3 +4,13 @@ apply from: rootProject.file("maven.gradle")
 targetCompatibility = JavaVersion.VERSION_1_8
 sourceCompatibility = JavaVersion.VERSION_1_8
 
+// 避免在高版本 JDK 上编译时引用 Java 8 中不存在的 ByteBuffer 方法签名
+if (JavaVersion.current().isJava9Compatible()) {
+    tasks.withType(JavaCompile).configureEach {
+        options.release.set(8)
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
